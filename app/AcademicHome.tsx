@@ -1,4 +1,4 @@
-import { publications, underReview, type Paper } from "./data";
+import { publications, businessJournals, type Paper } from "./data";
 
 type Locale = "zh" | "en";
 
@@ -41,8 +41,8 @@ const copy = {
       ["LLMs & Agents", "推理时扩展、奖励引导、能力评测、提示词优化、代码生成与智能体推荐。"],
     ],
     publicationsTitle: "论文",
-    underReview: "Under Review",
-    published: "Published / Accepted",
+    businessJournals: "Business Journals",
+    published: "AI Conference/ Journals",
     papers: "papers",
     linkLabel: "Paper",
     contribution: "* Equal contribution. † Corresponding author.",
@@ -170,8 +170,8 @@ const copy = {
       ["LLMs & Agents", "Inference-time scaling, reward steering, skill evaluation, prompt optimization, code generation, and agent recommendation."],
     ],
     publicationsTitle: "Publications",
-    underReview: "Under Review",
-    published: "Published / Accepted",
+    businessJournals: "Business Journals",
+    published: "AI Conference/ Journals",
     papers: "papers",
     linkLabel: "Paper",
     contribution: "* Equal contribution. † Corresponding author.",
@@ -419,7 +419,7 @@ export function AcademicHome({ locale }: { locale: Locale }) {
         <section className="content-section publications" id="publications">
           <SectionHeading icon="📝" title={t.publicationsTitle} />
 
-          <PaperGroup title={t.underReview} papers={underReview} linkLabel={t.linkLabel} />
+          <PaperGroup title={t.businessJournals} papers={businessJournals} linkLabel={t.linkLabel} />
 
           <section className="paper-group published-group" aria-label={t.published}>
             <div className="paper-group-heading">
