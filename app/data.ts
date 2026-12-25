@@ -14,6 +14,7 @@ export const businessJournals: (Paper & { tag: "UTD24" })[] = [
     authors: "Youhua Li, Xinyu Fang, Yiqi Sun, Houmin Yan, Zuo-Jun Max Shen",
     venue: "Management Science (Under Review)",
     year: "2026",
+    href: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7803638",
     tag: "UTD24",
   },
   {
