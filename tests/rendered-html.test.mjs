@@ -98,7 +98,7 @@ test("excludes the removed submissions from both homepages", async () => {
   }
 });
 
-test("keeps the POMS, OR and IJOC manuscripts in order", async () => {
+test("keeps the POMS and OR manuscripts in order", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
     const reviewStart = html.indexOf("<h3>Business Journals</h3>");
@@ -109,6 +109,8 @@ test("keeps the POMS, OR and IJOC manuscripts in order", async () => {
     const advertising = reviewMarkup.indexOf("Execution Authority in Digital Advertising: Coordinating Autobidding and Campaign Control");
     const mcts = reviewMarkup.indexOf("Deliberation-Gated MCTS");
     assert.ok(poms >= 0 && advertising > poms && or > advertising && mcts > or);
+    const mctsMarkup = reviewMarkup.slice(mcts, reviewMarkup.indexOf("</li>", mcts));
+    assert.ok(mctsMarkup.includes("Production and Operations Management (Under Review)"));
     const schedulingMarkup = reviewMarkup.slice(poms, reviewMarkup.indexOf('</li>', poms));
     assert.match(schedulingMarkup, /Production and Operations Management \(Reject and Resubmit\)/);
     assert.doesNotMatch(reviewMarkup, /Revise &amp; Resubmit/);

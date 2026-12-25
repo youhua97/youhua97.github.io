@@ -50,7 +50,7 @@ export const businessJournals: (Paper & { tag: "UTD24" })[] = [
   {
     title: "Deliberation-Gated MCTS: A Hybrid Reasoning Algorithm for Automated Optimization Modeling",
     authors: "Youhua Li, Jiaxin Wang, Yiqi Sun†, Zuojun Max Shen, Houmin Yan",
-    venue: "INFORMS Journal on Computing (Under Review)",
+    venue: "Production and Operations Management (Under Review)",
     year: "2026",
     tag: "UTD24",
   },
