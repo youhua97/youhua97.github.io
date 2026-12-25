@@ -66,6 +66,7 @@ const aiPapers: AIPaper[] = [
     status: "accepted",
     venue: "ICLR 2027 (Accepted)",
     year: "2026",
+    href: "https://openreview.net/forum?id=j4keDnV1cs",
     tag: "Data Visualization",
   },
   {

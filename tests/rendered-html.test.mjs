@@ -131,6 +131,7 @@ test("lists only accepted or published AI papers", async () => {
     assert.equal((ai.match(/class="paper-item"/g) ?? []).length, 24);
     const omni = ai.split("</li>").filter((item) => item.includes("OmniFigure: Unifying Representation for Data Visualization"));
     assert.equal(omni.length, 1);
+    assert.equal(omni[0].split('href="https://openreview.net/forum?id=j4keDnV1cs"').length - 1, 2);
     assert.ok(omni[0].includes("ICLR 2027 (Accepted)"));
     assert.ok(omni[0].includes("Yongxin Ni, <strong>Youhua Li</strong>, Ronghao Chen, Zaoqu Liu"));
     assert.doesNotMatch(ai, /under review|submitted|resubmit|<em>arXiv<|2403\.17372/i);
