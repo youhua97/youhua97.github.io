@@ -9,6 +9,14 @@ export type Paper = {
 
 const underReviewEntries: Paper[] = [
   {
+    title:
+      "Compiling Operational Knowledge for Dynamic Assortment: LLM-Guided Policy Learning under Resource Constraints",
+    authors: "Youhua Li, Xinyu Fang, Yiqi Sun, Houmin Yan, Zuo-Jun Max Shen",
+    venue: "Management Science (Under Review)",
+    year: "2026",
+    tag: "UTD24",
+  },
+  {
     title: "QCT: A Calibrated Risk Interface for Fully Invested Portfolio Allocation",
     authors: "Boyi Zhang, Xinyu Fang, Ersheng Ni, Zihao Rao, Hanwen Du, Yongxin Ni, Yiqi Sun, Youhua Li",
     venue: "(Under Review)",

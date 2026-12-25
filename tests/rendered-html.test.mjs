@@ -52,7 +52,7 @@ test("moves the four accepted CIKM 2026 papers into published work", async () =>
     assert.ok(reviewStart >= 0 && publishedStart > reviewStart);
     const reviewMarkup = html.slice(reviewStart, publishedStart);
     const publishedMarkup = html.slice(publishedStart);
-    assert.equal((reviewMarkup.match(/class="paper-item"/g) ?? []).length, 15);
+    assert.equal((reviewMarkup.match(/class="paper-item"/g) ?? []).length, 16);
     assert.doesNotMatch(reviewMarkup, /CIKM 2026/);
     for (const title of [
       "Risk-Aware Reranking for Agentic Tool Retrieval",
@@ -165,7 +165,7 @@ test("uses a non-photographic avatar and keeps all paper metadata in English", a
   assert.match(html, /ECCV/);
   assert.match(html, /Knowledge-Based Systems/);
   assert.match(html, /Operations Research \(Reject and Resubmit\)/);
-  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 39);
+  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 40);
   const visibleProfile = html.slice(
     html.indexOf('<section class="profile"'),
     html.indexOf('<section class="content-section" id="education"'),
@@ -202,9 +202,13 @@ test("pins only UTD24 manuscripts first and preserves the remaining submissions"
     const html = await readFile(file, "utf8");
     const review = html.slice(html.indexOf("<h3>Under Review</h3>"), html.indexOf("<h3>Published / Accepted</h3>"));
     const items = review.match(/<li class="paper-item"[\s\S]*?<\/li>/g) ?? [];
-    assert.equal(items.length, 15);
-    for (const item of items.slice(0, 4)) assert.match(item, />UTD24</);
-    for (const item of items.slice(4)) assert.doesNotMatch(item, />UTD24</);
+    assert.equal(items.length, 16);
+    assert.ok(items[0].includes("Compiling Operational Knowledge for Dynamic Assortment: LLM-Guided Policy Learning under Resource Constraints"));
+    assert.ok(items[0].includes("<strong>Youhua Li</strong>, Xinyu Fang, Yiqi Sun, Houmin Yan, Zuo-Jun Max Shen"));
+    assert.ok(items[0].includes("Management Science (Under Review)"));
+    assert.match(items[0], /2026/);
+    for (const item of items.slice(0, 5)) assert.match(item, />UTD24</);
+    for (const item of items.slice(5)) assert.doesNotMatch(item, />UTD24</);
     assert.doesNotMatch(review, /TPAMI|Pattern Analysis and Machine Intelligence/);
     for (const title of [
       "QCT: A Calibrated Risk Interface for Fully Invested Portfolio Allocation",
