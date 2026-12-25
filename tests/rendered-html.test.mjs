@@ -162,8 +162,10 @@ test("uses a non-photographic avatar and keeps all paper metadata in English", a
     assert.match(page, /id="ventures"/);
     const ventures = page.split('id="ventures"')[1].split("</section>")[0];
     assert.equal((ventures.match(/<article>/g) ?? []).length, 1);
-    assert.match(ventures, /Decilix/);
-    assert.match(ventures, /决曦智能/);
+    const company = file === root ? "决曦智能 · Decilix" : "Decilix · 决曦智能";
+    const link = ventures.match(/<h3><a ([^>]+)>([^<]+)<\/a><\/h3>/);
+    assert.equal(link?.[2], company);
+    assert.ok(link[1].includes('href="https://www.decilix.com/zh-cn"'));
     assert.match(ventures, /GeneQuant/);
     assert.equal((ventures.match(/<li>/g) ?? []).length, 3);
     assert.doesNotMatch(page, /方曦|Fangxi|Eupalo|GoEO/i);

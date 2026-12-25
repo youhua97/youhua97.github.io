@@ -2,6 +2,8 @@ import { publications, businessJournals, type Paper } from "./data";
 
 type Locale = "zh" | "en";
 
+const decilixUrl = "https://www.decilix.com/zh-cn";
+
 const profile = {
   email: "youhuali2-c@my.cityu.edu.hk",
   scholar: "https://scholar.google.com/citations?user=VL0tW7YAAAAJ&hl=en",
@@ -44,7 +46,7 @@ const copy = {
     contribution: "* Equal contribution. † Corresponding author.",
     venturesTitle: "创业与产业经历",
     ventures: [
-      { name: "决曦智能 · Decilix", role: "创始人", projects: [
+      { name: "决曦智能 · Decilix", href: decilixUrl, role: "创始人", projects: [
         "GeneQuant：AI 原生量化研究基础设施，支持智能体调用金融工具、策略开发与回测，重视防前视偏差和实验可复现性。",
         "AI 自主投研：构建策略提出、测试与迭代闭环，开展可转债与权益策略的研究及内部产品实践。",
         "金融 AI 工程交付：面向金融信息平台，以驻场工程（FDE）模式开展数据处理、知识检索与多智能体产品的端到端建设。",
@@ -165,7 +167,7 @@ const copy = {
     contribution: "* Equal contribution. † Corresponding author.",
     venturesTitle: "Entrepreneurship & Industry Experience",
     ventures: [
-      { name: "Decilix · 决曦智能", role: "Founder", projects: [
+      { name: "Decilix · 决曦智能", href: decilixUrl, role: "Founder", projects: [
         "GeneQuant: AI-native quantitative research infrastructure for agent-based financial tool use, strategy development, and backtesting, with safeguards against look-ahead bias and an emphasis on reproducibility.",
         "Autonomous AI research: iterative strategy generation, testing, and refinement, with convertible-bond and equity research and internal product development.",
         "Financial AI delivery: forward-deployed engineering (FDE) for financial information platforms, spanning data processing, knowledge retrieval, and multi-agent products.",
@@ -403,7 +405,7 @@ export function AcademicHome({ locale }: { locale: Locale }) {
           <div className="resume-block">
             {t.ventures.map((venture) => (
               <article key={venture.name}>
-                <h3>{venture.name}</h3>
+                <h3><ExternalLink href={venture.href}>{venture.name}</ExternalLink></h3>
                 <p className="timeline-place">{venture.role}</p>
                 <ul>{venture.projects.map((project) => <li key={project}>{project}</li>)}</ul>
               </article>
