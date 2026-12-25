@@ -8,7 +8,6 @@ const english = new URL("../dist/client/en/index.html", import.meta.url);
 test("exports a complete Chinese single-page academic homepage", async () => {
   const html = await readFile(root, "utf8");
   assert.match(html, /Youhua Li/);
-  assert.match(html, /最新动态/);
   assert.match(html, /研究方向/);
   assert.match(html, /教育背景/);
   assert.match(html, /研究经历/);
@@ -23,7 +22,6 @@ test("exports a complete Chinese single-page academic homepage", async () => {
 test("exports the matching complete English single-page homepage", async () => {
   const html = await readFile(english, "utf8");
   assert.match(html, /Ph\.D\. Student in Financial Decision Analytics/);
-  assert.match(html, />News</);
   assert.match(html, />Research</);
   assert.match(html, />Publications</);
   assert.match(html, />Education</);
@@ -32,14 +30,12 @@ test("exports the matching complete English single-page homepage", async () => {
   assert.doesNotMatch(html, /Honors &amp; Awards/);
 });
 
-test("shows only the WSDM acceptance news dated 2026", async () => {
+test("omits News and ORCID while retaining Scholar and the WSDM paper", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
-    const newsMarkup = html.slice(html.indexOf('id="news"'), html.indexOf('id="research"'));
-    assert.equal((newsMarkup.match(/class="news-item"/g) ?? []).length, 1);
-    assert.match(newsMarkup, /has been accepted to WSDM Findings!/);
-    assert.match(newsMarkup, /<time>2026<\/time>/);
-    assert.doesNotMatch(newsMarkup, /CIKM|EMNLP|Latent Reward Steering|2027/);
+    assert.doesNotMatch(html, /最新动态|最新录用成果|>News<|#news|id="news"|Wonderful news!|Latest acceptances/);
+    assert.doesNotMatch(html, /orcid|0009-0006-1290-3604/i);
+    assert.match(html, /scholar\.google/);
     assert.match(html, /WSDM Findings \(Accepted\)/);
   }
 });
@@ -136,10 +132,10 @@ test("lists only accepted or published AI papers", async () => {
   }
 });
 
-test("places education before news and removes working papers", async () => {
+test("places education before research and removes working papers", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
-    assert.ok(html.indexOf('id="education"') < html.indexOf('id="news"'));
+    assert.ok(html.indexOf('id="education"') < html.indexOf('id="research"'));
     assert.doesNotMatch(html, /Working Papers|FastSlow-MCTS|Online Assortment Optimization/);
   }
 });

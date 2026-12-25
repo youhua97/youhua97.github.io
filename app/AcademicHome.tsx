@@ -5,7 +5,6 @@ type Locale = "zh" | "en";
 const profile = {
   email: "youhuali2-c@my.cityu.edu.hk",
   scholar: "https://scholar.google.com/citations?user=VL0tW7YAAAAJ&hl=en",
-  orcid: "https://orcid.org/0009-0006-1290-3604",
 };
 
 const copy = {
@@ -15,7 +14,6 @@ const copy = {
     langHref: "/en/",
     nav: [
       ["教育", "#education"],
-      ["动态", "#news"],
       ["研究", "#research"],
       ["论文", "#publications"],
       ["创业", "#ventures"],
@@ -31,8 +29,6 @@ const copy = {
     scholar: "Google Scholar",
     navAria: "页面导航",
     avatarAria: "戴学位帽、手持书本的哆啦A梦插画头像",
-    newsTitle: "最新动态",
-    newsNote: "最新录用成果",
     researchTitle: "研究方向",
     researchAreas: [
       ["AI for Operations", "LLM 辅助优化建模、调度策略设计、在线决策、排队网络与强化学习。"],
@@ -144,7 +140,6 @@ const copy = {
     langHref: "/",
     nav: [
       ["Education", "#education"],
-      ["News", "#news"],
       ["Research", "#research"],
       ["Publications", "#publications"],
       ["Ventures", "#ventures"],
@@ -160,8 +155,6 @@ const copy = {
     scholar: "Google Scholar",
     navAria: "Page navigation",
     avatarAria: "Illustrated Doraemon avatar wearing a graduation cap and holding a book",
-    newsTitle: "News",
-    newsNote: "Latest acceptances",
     researchTitle: "Research",
     researchAreas: [
       ["AI for Operations", "LLM-assisted optimization modeling, scheduling policy design, online decisions, queueing networks, and reinforcement learning."],
@@ -269,16 +262,6 @@ const copy = {
   },
 };
 
-const news = [
-  {
-    lead: "Wonderful news!",
-    title: "Dual-Timescale LLM-Guided Manager-Worker Reinforcement Learning for Ride-Hailing Dispatching and Repositioning has been accepted to WSDM Findings!",
-    venue: "WSDM Findings",
-    year: "2026",
-    firstAuthors: "Xinyu Fang",
-  },
-];
-
 function ExternalLink({ href, children, className = "" }: { href: string; children: React.ReactNode; className?: string }) {
   return <a href={href} className={className} target="_blank" rel="noreferrer">{children}</a>;
 }
@@ -369,7 +352,7 @@ export function AcademicHome({ locale }: { locale: Locale }) {
             <dl className="profile-details">
               <div><dt>{isZh ? "所在地" : "Location"}</dt><dd>{t.location}</dd></div>
               <div><dt>{t.emailLabel}</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
-              <div><dt>{t.linksLabel}</dt><dd><ExternalLink href={profile.scholar}>{t.scholar}</ExternalLink><span> / </span><ExternalLink href={profile.orcid}>ORCID</ExternalLink></dd></div>
+              <div><dt>{t.linksLabel}</dt><dd><ExternalLink href={profile.scholar}>{t.scholar}</ExternalLink></dd></div>
             </dl>
           </div>
         </section>
@@ -384,24 +367,6 @@ export function AcademicHome({ locale }: { locale: Locale }) {
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="content-section" id="news">
-          <SectionHeading icon="🔥" title={t.newsTitle} note={t.newsNote} />
-          <ol className="news-list">
-            {news.map((item) => (
-              <li className="news-item" key={item.title}>
-                <div className="news-copy">
-                  <p className="news-flourish">{item.lead}</p>
-                  <p className="news-sentence">
-                    <span className="news-title">{item.title}</span>
-                  </p>
-                  <p className="news-congrats">Congratulations to <strong>{item.firstAuthors}</strong>!</p>
-                </div>
-                <div className="news-venue"><span>{item.venue}</span><time>{item.year}</time></div>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section className="content-section" id="research">
