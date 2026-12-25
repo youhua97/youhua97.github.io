@@ -60,6 +60,15 @@ type AIPaper = Paper & { status: "accepted" | "published" | "preprint" | "submit
 
 const aiPapers: AIPaper[] = [
   {
+    title: "OmniFigure: Unifying Representation for Data Visualization",
+    authors:
+      "Zhihao Xu, Qizhen Lan, Yifan Zhou, Jingkuan Yang, Qiuran Ren, Rongfeng Zheng, Mingyang Yan, Huacan Wang, Jingping Liu, Yongxin Ni, Youhua Li, Ronghao Chen, Zaoqu Liu",
+    status: "accepted",
+    venue: "ICLR 2027 (Accepted)",
+    year: "2026",
+    tag: "Data Visualization",
+  },
+  {
     title:
       "W3α: A News-to-Alpha Benchmark for Utility-Driven Web3 Recommendation and Trading Backtesting",
     authors:

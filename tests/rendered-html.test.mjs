@@ -128,7 +128,11 @@ test("lists only accepted or published AI papers", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
     const ai = html.split("<h3>AI Conference/ Journals</h3>")[1].split("</section>")[0];
-    assert.equal((ai.match(/class="paper-item"/g) ?? []).length, 23);
+    assert.equal((ai.match(/class="paper-item"/g) ?? []).length, 24);
+    const omni = ai.split("</li>").filter((item) => item.includes("OmniFigure: Unifying Representation for Data Visualization"));
+    assert.equal(omni.length, 1);
+    assert.ok(omni[0].includes("ICLR 2027 (Accepted)"));
+    assert.ok(omni[0].includes("Yongxin Ni, <strong>Youhua Li</strong>, Ronghao Chen, Zaoqu Liu"));
     assert.doesNotMatch(ai, /under review|submitted|resubmit|<em>arXiv<|2403\.17372/i);
     assert.match(ai, /WSDM 2027 Short Paper/);
   }
@@ -150,7 +154,7 @@ test("uses a non-photographic avatar and keeps all paper metadata in English", a
   assert.match(html, /ECCV/);
   assert.match(html, /Knowledge-Based Systems/);
   assert.match(html, /Operations Research \(Reject and Resubmit\)/);
-  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 28);
+  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 29);
   const visibleProfile = html.slice(
     html.indexOf('<section class="profile"'),
     html.indexOf('<section class="content-section" id="education"'),
