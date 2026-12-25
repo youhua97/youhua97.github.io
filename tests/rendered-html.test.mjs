@@ -52,7 +52,7 @@ test("moves the four accepted CIKM 2026 papers into published work", async () =>
     assert.ok(reviewStart >= 0 && publishedStart > reviewStart);
     const reviewMarkup = html.slice(reviewStart, publishedStart);
     const publishedMarkup = html.slice(publishedStart);
-    assert.equal((reviewMarkup.match(/class="paper-item"/g) ?? []).length, 32);
+    assert.equal((reviewMarkup.match(/class="paper-item"/g) ?? []).length, 31);
     assert.doesNotMatch(reviewMarkup, /CIKM 2026/);
     for (const title of [
       "Risk-Aware Reranking for Agentic Tool Retrieval",
@@ -216,7 +216,7 @@ test("pins only UTD24 manuscripts first and hides the climate submission venue",
     const html = await readFile(file, "utf8");
     const review = html.slice(html.indexOf("<h3>Under Review</h3>"), html.indexOf("<h3>Published / Accepted</h3>"));
     const items = review.match(/<li class="paper-item"[\s\S]*?<\/li>/g) ?? [];
-    assert.equal(items.length, 32);
+    assert.equal(items.length, 31);
     for (const item of items.slice(0, 4)) assert.match(item, />UTD24</);
     for (const item of items.slice(4)) assert.doesNotMatch(item, />UTD24</);
     const climate = items.find((item) => item.includes("Spherical Smoothness Priors"));
