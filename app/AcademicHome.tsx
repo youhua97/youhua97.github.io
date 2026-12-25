@@ -67,7 +67,7 @@ const copy = {
         date: "2024.09 — 至今",
         title: "博士 · 金融决策分析与运筹学",
         place: "香港城市大学",
-        detail: "指导老师：严厚明（Houmin Yan）教授，香港城市大学商学院前院长；合作导师：申作军（Zuojun Max Shen）教授（中国工程院院士、香港大学副校长）。研究方向：AI 驱动的决策、运筹优化、金融科技与大语言模型。",
+        detail: "指导老师：严厚民（Houmin Yan）教授，香港城市大学商学院前院长；合作导师：申作军（Zuojun Max Shen）教授（中国工程院院士、香港大学副校长）。研究方向：AI 驱动的决策、运筹优化、金融科技与大语言模型。",
       },
       {
         date: "2021.09 — 2024.07",
@@ -87,7 +87,7 @@ const copy = {
         date: "2024.09 — 至今",
         title: "Researcher & Ph.D. Student",
         place: "AIFTHK / 香港城市大学",
-        advisors: "严厚明（Houmin Yan）教授；合作导师：申作军（Zuojun Max Shen）教授（中国工程院院士、香港大学副校长）",
+        advisors: "严厚民（Houmin Yan）教授；合作导师：申作军（Zuojun Max Shen）教授（中国工程院院士、香港大学副校长）",
         detail: "供应链金融建模、LLM 增强的决策系统、电商 GEO 框架与金融量化研究。",
       },
       {
