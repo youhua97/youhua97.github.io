@@ -52,7 +52,7 @@ test("moves the four accepted CIKM 2026 papers into published work", async () =>
     assert.ok(reviewStart >= 0 && publishedStart > reviewStart);
     const reviewMarkup = html.slice(reviewStart, publishedStart);
     const publishedMarkup = html.slice(publishedStart);
-    assert.equal((reviewMarkup.match(/class="paper-item"/g) ?? []).length, 31);
+    assert.equal((reviewMarkup.match(/class="paper-item"/g) ?? []).length, 15);
     assert.doesNotMatch(reviewMarkup, /CIKM 2026/);
     for (const title of [
       "Risk-Aware Reranking for Agentic Tool Retrieval",
@@ -88,26 +88,15 @@ test("includes the added submissions and the supplied KBS submission metadata", 
     const publishedStart = html.indexOf("<h3>Published / Accepted</h3>");
     const reviewMarkup = html.slice(reviewStart, publishedStart);
     for (const title of [
-      "TACT: A Framework for Zero-Shot Task-to-Capability Transfer",
-      "WitMem: Evidence-Witnessed Governance for Long-Term Agent Memory",
       "From One Goal to Full-Call Success",
       "EVE-Bench: Entropy-Guided Benchmarking",
-      "Adaptive Hypercomplex Embeddings for Efficient and Expressive Recommender Systems",
       "SMKT-LLM: Semantic Mapping for Knowledge Tracing with Large Language Models",
       "α-Routing: Test-Time Skill Adaptation for Trading Agents via Counterfactual Valuation",
-      "SVAR: Semantics-Preserving Verification and Alignment Resolution for LLM-Based Clinical Field Alignment",
-      "Diagnose, Then Allocate: Separating Language Reasoning from Portfolio Execution",
-      "FinMemRec: Dynamic Agent Memory for Financial Recommendation",
     ]) {
       assert.match(reviewMarkup, new RegExp(title));
     }
     assert.doesNotMatch(reviewMarkup, /AAAI 2027/);
     assert.doesNotMatch(reviewMarkup, /ICASSP/i);
-    for (const title of ["SVAR:", "Diagnose, Then Allocate:", "FinMemRec:"]) {
-      const start = reviewMarkup.indexOf(`<h4>${title}`);
-      const paperMarkup = reviewMarkup.slice(start, reviewMarkup.indexOf('</li>', start));
-      assert.match(paperMarkup, /<em>Under Review<\/em>/);
-    }
     const alphaStart = reviewMarkup.indexOf("<h4>α-Routing:");
     const alphaMarkup = reviewMarkup.slice(alphaStart, reviewMarkup.indexOf('</li>', alphaStart));
     assert.match(alphaMarkup, /<em>\(Under Review\)<\/em>/);
@@ -122,7 +111,7 @@ test("includes the added submissions and the supplied KBS submission metadata", 
   }
 });
 
-test("keeps the POMS and OR manuscripts first and includes the two new submissions", async () => {
+test("keeps the POMS, OR and IJOC manuscripts in order", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
     const reviewStart = html.indexOf("<h3>Under Review</h3>");
@@ -131,9 +120,8 @@ test("keeps the POMS and OR manuscripts first and includes the two new submissio
     const poms = reviewMarkup.indexOf("LLM-Assisted Scheduling Policy Design and Refinement");
     const or = reviewMarkup.indexOf("Principled Inference-Time Scaling");
     const advertising = reviewMarkup.indexOf("Execution Authority in Digital Advertising: Coordinating Autobidding and Campaign Control");
-    const beyond = reviewMarkup.indexOf("Beyond Uniform Alignment");
-    const psi = reviewMarkup.indexOf("PSI-KT: Progressive State Inference for Knowledge Tracing");
-    assert.ok(poms >= 0 && advertising > poms && or > advertising && beyond > or && psi > beyond);
+    const mcts = reviewMarkup.indexOf("Deliberation-Gated MCTS");
+    assert.ok(poms >= 0 && advertising > poms && or > advertising && mcts > or);
     const schedulingMarkup = reviewMarkup.slice(poms, reviewMarkup.indexOf('</li>', poms));
     assert.match(schedulingMarkup, /Production and Operations Management \(Reject and Resubmit\)/);
     assert.doesNotMatch(reviewMarkup, /Revise &amp; Resubmit/);
@@ -148,18 +136,16 @@ test("keeps the POMS and OR manuscripts first and includes the two new submissio
   }
 });
 
-test("marks Youhua Li and Yongxin Ni as co-corresponding authors on the three specified manuscripts", async () => {
+test("marks Youhua Li and Yongxin Ni as co-corresponding authors on EVE-Bench", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
     const reviewStart = html.indexOf("<h3>Under Review</h3>");
     const publishedStart = html.indexOf("<h3>Published / Accepted</h3>");
     const reviewMarkup = html.slice(reviewStart, publishedStart);
-    for (const title of ["TACT:", "WitMem:", "EVE-Bench:"]) {
-      const start = reviewMarkup.indexOf(`<h4>${title}`);
-      const end = reviewMarkup.indexOf('</li>', start);
-      const paperMarkup = reviewMarkup.slice(start, end);
-      assert.match(paperMarkup, /<strong>Youhua Li†<\/strong>, Yongxin Ni†/);
-    }
+    const start = reviewMarkup.indexOf("<h4>EVE-Bench:");
+    assert.ok(start >= 0);
+    const paperMarkup = reviewMarkup.slice(start, reviewMarkup.indexOf('</li>', start));
+    assert.match(paperMarkup, /<strong>Youhua Li†<\/strong>, Yongxin Ni†/);
   }
 });
 
@@ -179,7 +165,7 @@ test("uses a non-photographic avatar and keeps all paper metadata in English", a
   assert.match(html, /ECCV/);
   assert.match(html, /Knowledge-Based Systems/);
   assert.match(html, /Operations Research \(Reject and Resubmit\)/);
-  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 55);
+  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 39);
   const visibleProfile = html.slice(
     html.indexOf('<section class="profile"'),
     html.indexOf('<section class="content-section" id="education"'),
@@ -211,17 +197,33 @@ test("applies the requested research copy and professional service updates", asy
 });
 
 
-test("pins only UTD24 manuscripts first and hides the climate submission venue", async () => {
+test("pins only UTD24 manuscripts first and preserves the remaining submissions", async () => {
   for (const file of [root, english]) {
     const html = await readFile(file, "utf8");
     const review = html.slice(html.indexOf("<h3>Under Review</h3>"), html.indexOf("<h3>Published / Accepted</h3>"));
     const items = review.match(/<li class="paper-item"[\s\S]*?<\/li>/g) ?? [];
-    assert.equal(items.length, 31);
+    assert.equal(items.length, 15);
     for (const item of items.slice(0, 4)) assert.match(item, />UTD24</);
     for (const item of items.slice(4)) assert.doesNotMatch(item, />UTD24</);
-    const climate = items.find((item) => item.includes("Spherical Smoothness Priors"));
-    assert.ok(climate);
-    assert.match(climate, /\(Under Review\)/);
-    assert.doesNotMatch(climate, /IEEE|Pattern Analysis|TPAMI/);
+    assert.doesNotMatch(review, /TPAMI|Pattern Analysis and Machine Intelligence/);
+    for (const title of [
+      "QCT: A Calibrated Risk Interface for Fully Invested Portfolio Allocation",
+      "LLM-Assisted Scheduling Policy Design and Refinement: Evidence Across Queueing Networks, Job-Shop Scheduling, and Ride-Hailing Dispatch",
+      "Execution Authority in Digital Advertising: Coordinating Autobidding and Campaign Control",
+      "Principled Inference-Time Scaling: A Unified Framework for LLM-Based Optimization Modeling",
+      "Deliberation-Gated MCTS: A Hybrid Reasoning Algorithm for Automated Optimization Modeling",
+      "α-Routing: Test-Time Skill Adaptation for Trading Agents via Counterfactual Valuation",
+      "Beyond Uncertainty Reduction: Calibrated Planning for Interactive Diagnosis",
+      "From Relevance to Validity: Zero-Shot Tool Selection via Functional and Contextual Validation",
+      "Chain of Mindset: Reasoning with Adaptive Cognitive Modes",
+      "Depth as a Candidate Source: Portfolio Allocation for Recurrent Test-Time Scaling in Large Language Models",
+      "From One Goal to Full-Call Success: Agent Reinforcement Learning with Reusable Experience for Autonomous IVR Navigation",
+      "EVE-Bench: Entropy-Guided Benchmarking and Evaluation for Frontier Video Generation Models",
+      "SMKT-LLM: Semantic Mapping for Knowledge Tracing with Large Language Models",
+      "GIFT: LLM-Guided State-Reward Interface for Financial Reinforcement Learning",
+      "SkillPortrait: From Task-First Benchmarking to Skill-Centered Assessment of LLM Agent Skills",
+    ]) {
+      assert.equal(items.filter((item) => item.includes(title)).length, 1, title);
+    }
   }
 });

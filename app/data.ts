@@ -15,30 +15,6 @@ const underReviewEntries: Paper[] = [
     year: "2026",
   },
   {
-    title: "TIMBRE: Teaching Fake Image Detectors to Hear New Autoencoders",
-    authors: "Yuli Wang, Ping Guo, Youhua Li, Maolin Wang",
-    venue: "(Under Review)",
-    year: "2026",
-  },
-  {
-    title: "VSpeedBench: Benchmarking Speed–Quality Trade-offs in Lossy Acceleration for Video Generation",
-    authors: "Yikai Gu, Kai Wang, Nai-Xin Zhai, Qingyuan Hong, Xiao Jin, Jinglun Zhou, Maolin Wang, Youhua Li, Yongxin Ni",
-    venue: "(Under Review)",
-    year: "2026",
-  },
-  {
-    title: "Spherical Smoothness Priors for Separating Extremes from High-Rank Climate Fields",
-    authors: "Maolin Wang, Hongyu Chen, Shuhua Yang, Youhua Li, Chaoning Zhang, Hing Cheung So, Haoxuan Li, Zhouchen Lin",
-    venue: "(Under Review)",
-    year: "2026",
-  },
-  {
-    title: "Reliability Budgeting for Lattice Surgery",
-    authors: "Maolin Wang, Youhua Li, Haoran Yang",
-    venue: "(Under Review)",
-    year: "2026",
-  },
-  {
     title:
       "LLM-Assisted Scheduling Policy Design and Refinement: Evidence Across Queueing Networks, Job-Shop Scheduling, and Ride-Hailing Dispatch",
     authors:
@@ -84,29 +60,6 @@ const underReviewEntries: Paper[] = [
   },
   {
     title:
-      "SVAR: Semantics-Preserving Verification and Alignment Resolution for LLM-Based Clinical Field Alignment",
-    authors:
-      "Ke Yan, Zhe Chen, Jining Luan, Youhua Li, Kerun Zhou, Jinchuan Zhang",
-    venue: "Under Review",
-    year: "2026",
-  },
-  {
-    title:
-      "Diagnose, Then Allocate: Separating Language Reasoning from Portfolio Execution",
-    authors:
-      "Yanlin Liu, Xinyu Fang, Yanyan Wu, Boyi Zhang, Guanyu Zhu, Zhehao Yu, Ye Chen, Hanwen Du, Yongxin Ni, Youhua Li",
-    venue: "Under Review",
-    year: "2026",
-  },
-  {
-    title: "FinMemRec: Dynamic Agent Memory for Financial Recommendation",
-    authors:
-      "Jin Zhang, Hao Zeng, Xingyu Fang, Kerun Zhou, Binhua Xu, Zhe Chen, Jiaxin Wang, Hanwen Du, Youhua Li",
-    venue: "Under Review",
-    year: "2026",
-  },
-  {
-    title:
       "Beyond Uncertainty Reduction: Calibrated Planning for Interactive Diagnosis",
     authors:
       "Yue Zhou, Haiyang Zhou, Jin Zhang, Kong Wang, Zihao Rao, Maolin Mao, Hanwen Du, Youhua Li",
@@ -139,38 +92,6 @@ const underReviewEntries: Paper[] = [
   },
   {
     title:
-      "Beyond Uniform Alignment: Rethinking Representation Fusion in Personalized LLM-based Recommendation",
-    authors: "Jining Luan, Zichen Yuan, Yichen Wu, Guanyu Zhu, Youhua Li†",
-    venue: "Under Review",
-    year: "2026",
-    tag: "LLM-based Recommendation",
-  },
-  {
-    title: "PSI-KT: Progressive State Inference for Knowledge Tracing",
-    authors:
-      "Ke Yan, Jining Luan, Youhua Li, Zihao Rao, Ersheng Ni, Sicong Liu, Jinchuan Zhang",
-    venue: "Under Review",
-    year: "2026",
-    tag: "Knowledge Tracing",
-  },
-  {
-    title: "TACT: A Framework for Zero-Shot Task-to-Capability Transfer",
-    authors:
-      "Xiaoxuan Dong, Zichen Yuan, Jin Zhang, Yue Zhou, Tingyong Wu, Dexu Yu, Wenhao Deng, Junchen Fu, Pengwei Sun, Yang Ran, Bo Lan, Youhua Li†, Yongxin Ni†",
-    venue: "Under Review",
-    year: "2027",
-    tag: "AI Agents",
-  },
-  {
-    title: "WitMem: Evidence-Witnessed Governance for Long-Term Agent Memory",
-    authors:
-      "Shibo Liu, Jin Zhang, Yilong Liu, Tingyu Liang, Weihan Long, Yechen Qin, Zengrong Deng, Yiming Lin, Jining Luan, Zihao Rao, Dexu Yu, Pengwei Sun, Yang Ran, Hanwen Du, Youhua Li†, Yongxin Ni†",
-    venue: "Under Review",
-    year: "2027",
-    tag: "Agent Memory",
-  },
-  {
-    title:
       "From One Goal to Full-Call Success: Agent Reinforcement Learning with Reusable Experience for Autonomous IVR Navigation",
     authors:
       "Zhe Fu, Guoqing Song, Frank Youhua Chen, Xinyu Fang, Youhua Li, Mengzhuo Guo",
@@ -186,15 +107,6 @@ const underReviewEntries: Paper[] = [
     venue: "Under Review",
     year: "2026",
     tag: "Video Generation",
-  },
-  {
-    title:
-      "Adaptive Hypercomplex Embeddings for Efficient and Expressive Recommender Systems",
-    authors:
-      "Yihao Liu, Jiaxin Wang, Ersheng Ni, Jining Luan, Kong Wang, Kejie Huang, Xiaobing Feng, Jiacheng Liu, Xinyuan Song, Yongxin Ni, Min He†, Youhua Li†",
-    venue: "Under Review",
-    year: "2026",
-    tag: "Recommender Systems",
   },
   {
     title:
@@ -224,41 +136,6 @@ const underReviewEntries: Paper[] = [
     year: "2026",
     href: "https://arxiv.org/abs/2606.22613",
     tag: "Evaluation",
-  },
-  {
-    title: "Agent Skill Bundle Recommendation",
-    authors:
-      "Jin Zhang, Jining Luan, Dexu Yu, Junchen Fu, Wenhao Deng, Hanwen Du, Xuanqi Lan, Joemon M. Jose, Youhua Li†, Yongxin Ni†",
-    venue: "Under Review",
-    year: "2026",
-    tag: "AI Agents",
-  },
-  {
-    title:
-      "Mitigating Modality Interference for Unified Reasoning and Perception in Multimodal Large Language Models",
-    authors:
-      "Shuang Chen, Yimeng Ye, Dasen Dai, Yicheng Xiao, Wenxuan Huang, Kaixuan Fan, Manyuan Zhang, Yucheng Zhou, Hanwen Du, Haoxiao Wang, Ziqian Bi, Youhua Li†, Tianyu Shi†",
-    venue: "Under Review",
-    year: "2026",
-    tag: "Multimodal LLMs",
-  },
-  {
-    title:
-      "A Meta-Optimization Framework for Prompt Optimization via Search Trajectory Learning",
-    authors:
-      "Sibo Xu, Ersheng Ni, Jiaxin Wang, Weihua Cheng, Yuling Wu, Joseph Liu, Jiayi Zhang, Jincheng Fang, Yiqi Sun, Yongxin Ni, Youhua Li†",
-    venue: "Under Review",
-    year: "2026",
-    tag: "Prompt Optimization",
-  },
-  {
-    title: "Token Bayesian Optimization for Reasoning LLMs",
-    authors:
-      "Weihua Cheng, Ersheng Ni, Lu Tianyou, Yuling Wu, Joseph Liu, Jiayi Zhang, Sirui Hong, Jiaqi Chen, Yiqi Sun, Jincheng Fang, Chenglin Wu, Youhua Li†, Yongxin Ni†",
-    venue: "Under Review",
-    year: "2026",
-    href: "https://openreview.net/forum?id=esXvdhwUQ5",
-    tag: "Bayesian Optimization",
   },
 ];
 
