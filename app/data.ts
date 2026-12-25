@@ -375,16 +375,6 @@ export const publications: Paper[] = [
   },
   {
     title:
-      "Bridging NIP and MLM: A Unified Meta-Learning Framework for Personalized Sequential Recommendation",
-    authors:
-      "Youhua Li†, Ersheng Ni, Yihao Liu, Junchen Fu, Hanwen Du, Yuanqi He, Yongxin Ni",
-    venue: "ACM TKDD",
-    year: "2026",
-    href: "https://dl.acm.org/doi/10.1145/3786346",
-    tag: "Sequential Recommendation",
-  },
-  {
-    title:
       "AMBER: Adaptive Meta Balanced Paradigm for Heterogeneous Graph-Based Knowledge Tracing",
     authors:
       "Lifan Sun, Zichen Yuan, Ersheng Ni, Linkun Dai, Hongwei Jiang, Sibo Xu, Mengmeng Chen, Yucen Zhuang, Yongxin Ni, Youhua Li†",
