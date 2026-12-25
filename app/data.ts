@@ -217,16 +217,6 @@ const underReviewEntries: Paper[] = [
   },
   {
     title:
-      "W3α: A News-to-Alpha Benchmark for Utility-Driven Web3 Recommendation and Trading Backtesting",
-    authors:
-      "Jining Luan, Hongji Li, Boyi Zhang, Xinyu Fang, Hanwen Du, Ersheng Ni, Hao Zeng, Jiacheng Liu, Yiqi Sun, Yongxin Ni†, Youhua Li†",
-    venue: "Under Review",
-    year: "2026",
-    href: "https://github.com/VecLynxlab/W3-NewsAlpha-page",
-    tag: "Web3",
-  },
-  {
-    title:
       "SkillPortrait: From Task-First Benchmarking to Skill-Centered Assessment of LLM Agent Skills",
     authors:
       "Dexu Yu, Zhaoyang Guan, Xianhao Lin, Jining Luan, Zihao Rao, Xuanqi Lan, Yang Ran, Bo Lan, Naixin Zhai, Hanwen Du, Junchen Fu, Wenhao Deng, Yongxin Ni, Youhua Li",
@@ -280,6 +270,16 @@ export const underReview: Paper[] = [
 ];
 
 export const publications: Paper[] = [
+  {
+    title:
+      "W3α: A News-to-Alpha Benchmark for Utility-Driven Web3 Recommendation and Trading Backtesting",
+    authors:
+      "Jining Luan, Hongji Li, Boyi Zhang, Xinyu Fang, Hanwen Du, Ersheng Ni, Hao Zeng, Jiacheng Liu, Yiqi Sun, Yongxin Ni†, Youhua Li†",
+    venue: "WSDM 2027 Short Paper (Accepted)",
+    year: "2026",
+    href: "https://github.com/VecLynxlab/W3-NewsAlpha-page",
+    tag: "Web3",
+  },
   {
     title:
       "TriConList: Learning Tri-tier Contract Consistency for Full-Stack Repository Generation",
