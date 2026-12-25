@@ -160,7 +160,13 @@ test("uses a non-photographic avatar and keeps all paper metadata in English", a
   for (const file of [root, english]) {
     const page = await readFile(file, "utf8");
     assert.match(page, /id="ventures"/);
-    for (const name of ["GeneQuant", "Eupalo", "GoEO", "Decilix"]) assert.ok(page.includes(name));
+    const ventures = page.split('id="ventures"')[1].split("</section>")[0];
+    assert.equal((ventures.match(/<article>/g) ?? []).length, 1);
+    assert.match(ventures, /Decilix/);
+    assert.match(ventures, /决曦智能/);
+    assert.match(ventures, /GeneQuant/);
+    assert.equal((ventures.match(/<li>/g) ?? []).length, 3);
+    assert.doesNotMatch(page, /方曦|Fangxi|Eupalo|GoEO/i);
   }
   const en = await readFile(english, "utf8");
   assert.match(en, /Ph.D. supervisor: Prof. Houmin Yan/);

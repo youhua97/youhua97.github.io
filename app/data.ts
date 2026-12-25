@@ -238,16 +238,6 @@ const aiPapers: AIPaper[] = [
     tag: "Video Generation",
   },
   {
-    title: "An Empirical Study of Training ID-Agnostic Multi-modal Sequential Recommenders",
-    authors:
-      "Youhua Li, Hanwen Du, Yongxin Ni, Yuanqi He, Junchen Fu, Xiangyan Liu",
-    status: "preprint",
-    venue: "arXiv",
-    year: "2024",
-    href: "https://arxiv.org/abs/2403.17372",
-    tag: "Multimodal Recommendation",
-  },
-  {
     title: "A Content-Driven Micro-Video Recommendation Dataset at Scale",
     authors:
       "Yongxin Ni, Xiangyan Liu, Youhua Li, Junjie Shan, Jiaqi Zhang, Junchen Fu, Yu Cheng, Fajie Yuan†",

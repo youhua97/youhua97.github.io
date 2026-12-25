@@ -49,11 +49,6 @@ const copy = {
         "AI 自主投研：构建策略提出、测试与迭代闭环，开展可转债与权益策略的研究及内部产品实践。",
         "金融 AI 工程交付：面向金融信息平台，以驻场工程（FDE）模式开展数据处理、知识检索与多智能体产品的端到端建设。",
       ] },
-      { name: "方曦智能 · Fangxi Intelligence", role: "创始人", projects: [
-        "Eupalo 市场仿真：模拟不同用户对产品、定价与营销方案的反应，辅助企业在真实消费者调研前筛选和验证决策假设。",
-        "GoEO 品牌 AI 增长：监测品牌在 AI 问答中的呈现、描述准确性与引用来源，支持品牌知识维护和企业自有 GEO 系统建设。",
-        "共享数据与证据底座：整合用户画像、公开行业数据、AI 平台观测与企业授权数据，支持市场洞察和品牌决策。",
-      ] },
     ],
     experienceTitle: "研究经历",
     educationTitle: "教育背景",
@@ -174,11 +169,6 @@ const copy = {
         "GeneQuant: AI-native quantitative research infrastructure for agent-based financial tool use, strategy development, and backtesting, with safeguards against look-ahead bias and an emphasis on reproducibility.",
         "Autonomous AI research: iterative strategy generation, testing, and refinement, with convertible-bond and equity research and internal product development.",
         "Financial AI delivery: forward-deployed engineering (FDE) for financial information platforms, spanning data processing, knowledge retrieval, and multi-agent products.",
-      ] },
-      { name: "Fangxi Intelligence · 方曦智能", role: "Founder", projects: [
-        "Eupalo market simulation: models user responses to product concepts, pricing, and marketing to help teams prioritize hypotheses for real consumer research.",
-        "GoEO brand AI growth: monitors brand representation, factual accuracy, and citations in AI answers, supporting brand knowledge maintenance and enterprise-owned GEO systems.",
-        "Shared data and evidence infrastructure: integrates user profiles, public industry data, AI-platform observations, and authorized enterprise data for market insight and brand decisions.",
       ] },
     ],
     experienceTitle: "Research Experience",
