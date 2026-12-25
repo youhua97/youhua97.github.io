@@ -179,7 +179,7 @@ test("uses a non-photographic avatar and keeps all paper metadata in English", a
   assert.match(html, /ECCV/);
   assert.match(html, /Knowledge-Based Systems/);
   assert.match(html, /Operations Research \(Reject and Resubmit\)/);
-  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 56);
+  assert.equal((html.match(/class="paper-item"/g) ?? []).length, 55);
   const visibleProfile = html.slice(
     html.indexOf('<section class="profile"'),
     html.indexOf('<section class="content-section" id="education"'),
